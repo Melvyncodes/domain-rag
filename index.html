@@ -1,7 +1,36 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Workshop Handbook</title><link rel="stylesheet" href="./style.css">
-<main><h1>Workshop Handbook</h1><p>Search a fictional workshop handbook. Answers quote matching rules and carry source IDs so you can check the evidence.</p>
-<form><label for="input">Ask about the fictional workshop</label><textarea id="input" name="input" rows="2">When are tools due?</textarea>
-<button>Find handbook evidence</button></form><dl id="results" aria-live="polite"></dl>
-<details><summary>Read the handbook</summary><p id="sources"></p></details></main><script type="module" src="./app.mjs"></script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop Handbook</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Workshop Handbook</h1>
+      <p>Find rules in a fictional shared workshop and jump to the original wording.</p>
+      <form>
+        <label for="input">Search the handbook</label>
+        <div class="search"><input id="input" name="input" type="search" value="When are tools due?" required><button>Find rules</button></div>
+      </form>
+      <div class="suggestions" aria-label="Example searches">
+        <button type="button" data-query="When are tools due?">Tool returns</button>
+        <button type="button" data-query="goggles drill">Drill safety</button>
+        <button type="button" data-query="reserve bench">Bench reservations</button>
+      </div>
+    </header>
+    <div class="pages">
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Matching rules</h2>
+        <p id="status" role="status"></p>
+        <ol id="results"></ol>
+      </section>
+      <aside aria-labelledby="handbook-title">
+        <h2 id="handbook-title">Source handbook</h2>
+        <dl id="sources"></dl>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

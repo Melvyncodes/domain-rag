@@ -5,7 +5,7 @@ export const handbook = [
   ['B1', 'Reserve a bench using the workshop calendar.']
 ];
 const ignore = new Set('a an are at before by do does how i in is the to what when where while'.split(' '));
-function terms(text) {
+export function terms(text) {
   return new Set((text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(word => !ignore.has(word)));
 }
 export function analyze(question) {

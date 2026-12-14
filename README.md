@@ -17,3 +17,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 ## Files and limits
 
 Read index.html for the form, model.mjs for the calculations and app.mjs for the display. Exact English word matching can miss synonyms or return loosely related rules. Scores measure overlap, not truth. Fixed fictional documents, no external model, embeddings or generated paraphrases.
+
+## Design reference
+
+[Pagefind's search UI](https://pagefind.app/docs/ui/) informed the result excerpts and highlighted search terms. Each matching rule links to its own entry in the handbook.
