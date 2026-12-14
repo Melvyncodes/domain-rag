@@ -2,7 +2,7 @@
 
 Search a fictional workshop handbook. Answers quote matching rules and carry source IDs so you can check the evidence.
 
-Enter “When are tools due?” and click Find handbook evidence. The question becomes tools and due. L1 contains both words, and L2 contains due. The first card quotes the Friday noon deadline with ID L1. The second quotes the related renewal rule with ID L2. Compare each quotation with the handbook below the form.
+Enter “When are tools due?” and choose **Find rules**. The question becomes tools and due. L1 contains both words, and L2 contains due. The first result quotes the Friday noon deadline and the second quotes the related renewal rule. Matching words are highlighted. Select **View source L1** to jump to the full rule.
 
 ## How it works
 
