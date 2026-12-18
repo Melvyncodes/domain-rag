@@ -1,23 +1,32 @@
 # Workshop Handbook
 
-Search a fictional workshop handbook. Answers quote matching rules and carry source IDs so you can check the evidence.
+A domain RAG workbench for a fictional shared workshop. The browser demo uses local retrieval and exact source quotations. The optional local Ollama mode lets an LLM select evidence and build a cited extractive response. Neither mode lets a model-generated claim replace the source wording.
 
-Enter “When are tools due?” and choose **Find rules**. The question becomes tools and due. L1 contains both words, and L2 contains due. The first result quotes the Friday noon deadline and the second quotes the related renewal rule. Matching words are highlighted. Select **View source L1** to jump to the full rule.
+[Browser demo](https://melvyncodes.github.io/domain-rag/)
 
-## How it works
+## Run
 
-The handbook array stores four invented rules alongside stable source IDs. terms turns a sentence into a set of different lowercase words and drops common question words. analyze compares the question with every rule. A word shared by fewer rules adds more to the score. The highest two positive scores supply the answer text in rank order. Equal scores keep handbook order. This is extractive retrieval-augmented answering: the program builds a response by selecting source sentences verbatim.
+Requires Node.js 22+ for the CLI/tests. From the repo directory:
 
-The browser processes input in memory. Refreshing restores the sample. No accounts, API keys or dependencies.
+```sh
+node rag.mjs "When are tools due?"
+node rag.mjs "What is the weather today?"
+node --test
+```
 
-## Run locally
+For the browser, serve the folder with `python -m http.server 8000 --bind 127.0.0.1` and visit `http://127.0.0.1:8000`.
 
-From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:8000/. Run `node --test` with Node 22 or later for the model tests.
+To use the generative evidence selector, install [Ollama](https://ollama.com/), run its local server, and have a model installed. Use the exact tag shown by `ollama list`:
 
-## Files and limits
+```sh
+node rag.mjs --model YOUR_INSTALLED_TAG "Where do I extend a borrowing period?"
+```
 
-Read index.html for the form, model.mjs for the calculations and app.mjs for the display. Exact English word matching can miss synonyms or return loosely related rules. Scores measure overlap, not truth. Fixed fictional documents, no external model, embeddings or generated paraphrases.
+The optional model path calls only the loopback Ollama API; no API key or hosted service is needed. You may need disk space and a one-time model download. Any model installation or server configuration is outside this repo.
 
-## Design reference
+## Retrieval and bounds
 
-[Pagefind's search UI](https://pagefind.app/docs/ui/) informed the result excerpts and highlighted search terms. Each matching rule links to its own entry in the handbook.
+- Twelve attributed fictional rules support borrowing, access, safety, bookings, visits and storage. Synonym-aware ranking requires rule-specific terms. Questions about known out-of-scope topics and unresolved ties abstain.
+- Retrieval is lexical plus a small curated synonym vocabulary, not dense semantic search. It can miss new phrasings or answer only part of a multi-part question. Check the source, especially before acting on safety guidance. The dataset is fictional, not real safety policy.
+- The selector sees only retrieved passages and must return distinct IDs from that set. Malformed, partial or unavailable responses are not silently passed off as generated output. The CLI prints original cited passages, not model paraphrases.
+- The fixture suite tests supported queries, abstentions, exact citations, API request formatting and rejected model outputs. Model requests are mocked in tests; measured performance on any downloaded model is not claimed.

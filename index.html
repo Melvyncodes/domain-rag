@@ -9,15 +9,16 @@
   <main>
     <header>
       <h1>Workshop Handbook</h1>
-      <p>Find rules in a fictional shared workshop and jump to the original wording.</p>
+      <p>Ask about a fictional shared workshop. This browser demo shows exact source text or abstains; the GitHub repo includes a local model mode.</p>
       <form>
         <label for="input">Search the handbook</label>
-        <div class="search"><input id="input" name="input" type="search" value="When are tools due?" required><button>Find rules</button></div>
+        <div class="search"><input id="input" name="input" type="search" value="When are tools due?" maxlength="400" required><button>Find rules</button></div>
       </form>
       <div class="suggestions" aria-label="Example searches">
         <button type="button" data-query="When are tools due?">Tool returns</button>
         <button type="button" data-query="goggles drill">Drill safety</button>
         <button type="button" data-query="reserve bench">Bench reservations</button>
+      <button type="button" data-query="What is the weather today?">Uncovered question</button>
       </div>
     </header>
     <div class="pages">

@@ -9,9 +9,9 @@ function show(event) {
   event?.preventDefault();
   const query = form.elements.input.value;
   const words = terms(query);
-  const matches = analyze(query).filter(([id]) => handbook.some(([sourceId]) => sourceId === id));
+  const matches = analyze(query);
   status.textContent = matches.length ? matches.length + (matches.length === 1 ? ' rule found.' : ' rules found.') :
-    'No matching rule. Try tools, loan, goggles or bench.';
+    'Not covered clearly by the handbook. Try asking about one rule at a time.';
   output.replaceChildren(...matches.map(([id, sentence]) => {
     const item = document.createElement('li');
     const source = document.createElement('a');
@@ -33,12 +33,12 @@ function show(event) {
   }));
 }
 
-for (const [id, rule] of handbook) {
+for (const [id, rule, heading] of handbook) {
   const entry = document.createElement('div');
   entry.id = 'rule-' + id;
   const title = document.createElement('dt');
   const text = document.createElement('dd');
-  title.textContent = id;
+  title.textContent = id + " · " + heading;
   text.textContent = rule;
   entry.append(title, text);
   sources.append(entry);
